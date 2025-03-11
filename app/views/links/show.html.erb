@@ -1,29 +1,60 @@
 <section class="link-thread">
   <header>
-    <h4>
-      <%= @link.title %>
-    </h4>
+    <%= render @link %>
 
-    <% if @link.description? %>
-      <p>
-        <%= @link.description %>
-      </p>
+    <% if @link.description.present? %>
+      <p><%= @link.description %></p>
     <% end %>
   </header>
+
   <% if logged_in? %>
     <div class="add-comment row">
       <div class="col-sm-6">
-        <%= form_for :comment, url: link_comments_path(@link) do |f| %>
+        <%= form_for [@link, Comment.new], url: link_comments_path(@link) do |f| %>
           <div class="form-group">
-            <%= f.text_area :body, class: "form-control", placeholder: "The quick brown fox...", rows: 10, required: true %>
+            <%= f.text_area :body, class: "form-control", placeholder: "Write a comment...", rows: 5, required: true %>
           </div>
 
           <div class="form-group">
-            <%= f.button "add comment", class: "btn btn-success" %>
+            <%= f.submit "Add Comment", class: "btn btn-success" %>
           </div>
         <% end %>
       </div>
     </div>
   <% end %>
 
+  <!-- Comments Section -->
+  <div class="all-comments row mt-4">
+    <div class="col-sm-12">
+      <% if @comments.any? %>
+        <h3>Comments</h3>
+      <% else %>
+        <p class="text-muted">No comments yet. Be the first to comment!</p>
+      <% end %>
+
+      <% @comments.each do |comment| %>
+        <div class="comment border p-3 rounded shadow-sm mb-3">
+          <p class="comment-owner">
+            <strong><%= comment.user.username %></strong>
+            <span class="comment-created small text-muted">
+              <%= time_ago_in_words(comment.created_at) %> ago
+            </span>
+
+            <% if logged_in? && current_user.owns_comment?(comment) %>
+              <span class="edit-comment">
+                <%= link_to 'Edit', edit_link_comment_path(@link, comment), class: "text-warning text-decoration-none" %>
+              </span>
+
+              <span class="delete-comment ms-3">
+                <%= link_to 'Delete', delete_comment_path(@link, comment), method: :delete, class: "text-danger text-decoration-none",
+                             data: { confirm: 'Are you sure you want to delete this comment?' } %>
+              </span>
+            <% end %>
+          </p>
+
+          <p class="mb-0"><%= comment.body %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
 </section>

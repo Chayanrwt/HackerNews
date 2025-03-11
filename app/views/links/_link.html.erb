@@ -1,0 +1,31 @@
+<div class="card mb-3 shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">
+      <%= link_to link.title, (link.url? ? link.url : link), class: "text-primary fw-bold" %>
+      <% if link.url? %>
+        <span class="text-muted small">
+          ( <%= link.url %> )
+        </span>
+      <% end %>
+    </h5>
+
+    <p class="card-text small text-muted">
+      <span class="fw-bold"><%= pluralize(link.points, 'point') %></span>
+      by <%= link.user.username %> •
+      <%= time_ago_in_words(link.created_at) %> ago •
+      <%= link_to pluralize(link.comment_count, 'comment'), link, class: "text-decoration-none" %>
+    </p>
+
+    <div class="d-flex gap-3">
+      <% if logged_in? && current_user.owns_link?(link) %>
+        <%= link_to "Edit", edit_link_path(link), class: "btn btn-sm btn-outline-primary" %>
+        <%= link_to "Delete", link, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-outline-danger" %>
+      <% end %>
+
+      <% if logged_in? %>
+        <%= link_to "Upvote (#{link.upvotes})", upvote_link_path(link), method: :post, class: "btn btn-sm btn-success" %>
+        <%= link_to "Downvote (#{link.downvotes})", downvote_link_path(link), method: :post, class: "btn btn-sm btn-warning" %>
+      <% end %>
+    </div>
+  </div>
+</div>

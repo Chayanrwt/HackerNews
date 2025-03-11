@@ -1,9 +1,8 @@
 class SessionsController < ApplicationController
-
   before_action :prevent_logged_in_user_access, except: :destroy
   before_action :prevent_unauthorized_user_access, only: :destroy
-
   def new
+    
   end
 
   def create
@@ -14,14 +13,13 @@ class SessionsController < ApplicationController
       redirect_to root_path, notice: 'Logged in'
     else
       flash.now[:notice] = 'Invalid username / password combination'
-      render :new
+      render :new 
     end
-  
-  def destroy
-  logout
-  redirect_to root_path, notice: 'Logged out'
-end
+  end
 
+  def destroy
+    session[:user_id] = nil
+    redirect_to new_session_path, notice: 'Logged out'
   end
 
   private
@@ -30,5 +28,5 @@ end
     params.require(:session).permit(:username, :password)
   end
 
-end
 
+end

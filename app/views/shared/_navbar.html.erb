@@ -1,20 +1,44 @@
 <header>
-  <nav>
-    <%= link_to "jump news", root_path, class: "logo" %>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+    
+      <%= link_to "Jump News", root_path, class: "navbar-brand fw-bold" %>
 
-    <div class="navlinks">
-      <%= link_to "new", "#" %>
-      <%= link_to "comments", "#" %>
 
-      <% unless logged_in? %>
-        <%= link_to "signup", new_user_path %>
-        <%= link_to "login", new_session_path %>
-      <% end %>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-      <% if logged_in? %>
-        <%= link_to "submit a link", new_link_path %>
-        <%= link_to "logout", sessions_path, method: :delete %>
-      <% end %>
+     
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <%= link_to "New", newest_links_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Comments", comments_path, class: "nav-link" %>
+          </li>
+
+          <% unless logged_in? %>
+            <li class="nav-item">
+              <%= link_to "Signup", new_user_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Login", new_session_path, class: "nav-link" %>
+            </li>
+          <% end %>
+
+          <% if logged_in? %>
+            <li class="nav-item">
+              <%= link_to "Submit a Link", new_link_path, class: "nav-link btn btn-outline-primary ms-2" %>
+            </li>
+            <li class="nav-item">
+             <%= link_to "Logout", logout_path, method: :delete, class: "btn btn-outline-danger ms-2" %>
+
+            </li>
+          <% end %>
+        </ul>
+      </div>
     </div>
   </nav>
 </header>
